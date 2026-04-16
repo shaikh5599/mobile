@@ -1,62 +1,84 @@
-package com.mobileshop.model;
+/*
+ * Copyright (c) 2008, 2023 Oracle and/or its affiliates. All rights reserved.
+ *
+ * This program and the accompanying materials are made available under the
+ * terms of the Eclipse Public License v. 2.0 which is available at
+ * http://www.eclipse.org/legal/epl-2.0,
+ * or the Eclipse Distribution License v. 1.0 which is available at
+ * http://www.eclipse.org/org/documents/edl-v10.php.
+ *
+ * SPDX-License-Identifier: EPL-2.0 OR BSD-3-Clause
+ */
 
-import jakarta.persistence.*;
+// Contributors:
+//     Gavin King      - 3.2
+//     Linda DeMichiel - 2.1
+//     Linda DeMichiel - 2.0
 
-@Entity
-@Table(name = "products")
-public class Product {
-    
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
-    
-    @Column(nullable = false)
-    private String name;
-    
-    @Column(nullable = false)
-    private String brand;
-    
-    @Column(nullable = false)
-    private String category;
-    
-    @Column(nullable = false)
-    private Double price;
-    
-    @Column(name = "release_date")
-    private String releaseDate;
-    
-    @Column(columnDefinition = "TEXT")
-    private String description;
-    
-    // 👇 Wapas imageUrl lagaya gaya hai
-    @Column(columnDefinition = "TEXT")
-    private String imageUrl;
+package jakarta.persistence;
 
-    public Product() {}
+import java.lang.annotation.Target;
+import java.lang.annotation.Retention;
+import static java.lang.annotation.ElementType.FIELD;
+import static java.lang.annotation.ElementType.METHOD;
+import static java.lang.annotation.RetentionPolicy.RUNTIME;
+import static jakarta.persistence.GenerationType.AUTO;
 
-    // --- GETTERS AND SETTERS ---
-    public Long getId() { return id; }
-    public void setId(Long id) { this.id = id; }
+/**
+ * Specifies a generation strategy for generated primary keys.
+ *
+ * <p> The {@code GeneratedValue} annotation may be applied to a
+ * primary key property or field of an entity or mapped superclass
+ * in conjunction with the {@link Id} annotation. The persistence
+ * provider is only required to support the {@code GeneratedValue}
+ * for simple primary keys. Use of the {@code GeneratedValue}
+ * annotation for derived primary keys is not supported.
+ *
+ * <p>Example 1:
+ * {@snippet :
+ * @Id
+ * @GeneratedValue(strategy = SEQUENCE, generator = "CUST_SEQ")
+ * @Column(name = "CUST_ID")
+ * public Long getId() { return id; }
+ * }
+ *
+ * <p>Example 2:
+ * {@snippet :
+ * @Id
+ * @GeneratedValue(strategy = TABLE, generator = "CUST_GEN")
+ * @Column(name = "CUST_ID")
+ * Long id;
+ * }
+ *
+ * @see GenerationType
+ * @see Id
+ * @see TableGenerator
+ * @see SequenceGenerator
+ *
+ * @since 1.0
+ */
+@Target({METHOD, FIELD})
+@Retention(RUNTIME)
+public @interface GeneratedValue {
 
-    public String getName() { return name; }
-    public void setName(String name) { this.name = name; }
+    /**
+     * (Optional) The primary key generation strategy that
+     * the persistence provider must use to generate the
+     * annotated entity primary key.
+     */
+    GenerationType strategy() default AUTO;
 
-    public String getBrand() { return brand; }
-    public void setBrand(String brand) { this.brand = brand; }
-
-    public String getCategory() { return category; }
-    public void setCategory(String category) { this.category = category; }
-
-    public Double getPrice() { return price; }
-    public void setPrice(Double price) { this.price = price; }
-
-    public String getReleaseDate() { return releaseDate; }
-    public void setReleaseDate(String releaseDate) { this.releaseDate = releaseDate; }
-
-    public String getDescription() { return description; }
-    public void setDescription(String description) { this.description = description; }
-
-    // 👇 Naye getters/setters for URL
-    public String getImageUrl() { return imageUrl; }
-    public void setImageUrl(String imageUrl) { this.imageUrl = imageUrl; }
+    /**
+     * (Optional) The name of the primary key generator to
+     * use, as specified by the {@link SequenceGenerator}
+     * or {@link TableGenerator} annotation which declares
+     * the generator.
+     * <p> The name defaults to the entity name of the
+     * entity in which the annotation occurs.
+     * <p> If there is no generator with the defaulted name,
+     * then the persistence provider supplies a default id
+     * generator, of a type compatible with the value of
+     * the {@link #strategy} member.
+     */
+    String generator() default "";
 }
