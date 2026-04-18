@@ -16,10 +16,17 @@ import java.util.List;
 public class ShopController {
 
     @Autowired
+<<<<<<< HEAD
     private com.mobileshop.service.ProductService productService;
 
     @Autowired
     private com.mobileshop.service.UserService userService;
+=======
+    private com.mobileshop.sevice.ProductService productService;
+
+    @Autowired
+    private com.mobileshop.sevice.UserService userService;
+>>>>>>> bf0e89b2227c27b8e21783ab007599632a4b5135
 
     // 1. Home Page (Cart aur Session details pass kar rahe hain)
     @GetMapping("/")
@@ -92,4 +99,8 @@ public class ShopController {
         userService.saveUser (user);
         return "redirect:/login?registered=true";
     }
+<<<<<<< HEAD
 }
+=======
+}
+>>>>>>> bf0e89b2227c27b8e21783ab007599632a4b5135
