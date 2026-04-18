@@ -16,10 +16,10 @@ import java.util.List;
 public class ShopController {
 
     @Autowired
-    private com.mobileshop.sevice.ProductService productService;
+    private com.mobileshop.service.ProductService productService;
 
     @Autowired
-    private com.mobileshop.sevice.UserService userService;
+    private com.mobileshop.service.UserService userService;
 
     // 1. Home Page (Cart aur Session details pass kar rahe hain)
     @GetMapping("/")

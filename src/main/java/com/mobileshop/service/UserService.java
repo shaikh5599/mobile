@@ -1,4 +1,4 @@
-package com.mobileshop.sevice;
+package com.mobileshop.service;
 
 import com.mobileshop.model.User;
 import com.mobileshop.repository.UserRepository;

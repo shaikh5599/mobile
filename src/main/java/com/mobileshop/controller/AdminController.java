@@ -2,7 +2,7 @@ package com.mobileshop.controller;
 
 import com.mobileshop.model.Product;
 import com.mobileshop.model.User;
-import com.mobileshop.sevice.ProductService;
+import com.mobileshop.service.ProductService;
 
 import jakarta.servlet.http.HttpSession;
 import org.springframework.beans.factory.annotation.Autowired;
